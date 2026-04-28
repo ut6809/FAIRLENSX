@@ -55,6 +55,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tgt === 'dashboard') appContainerInit.classList.add('hero-landing');
     }
 
+    const bgOverlay = document.querySelector('.bg-overlay');
+    const dashboardDarkSection = document.getElementById('dashboard-dark-bg');
+    const mainContent = document.querySelector('.main-content');
+
+    const updateDashboardScrollState = () => {
+        const scrollTop = mainContent ? mainContent.scrollTop : window.scrollY;
+        if (bgOverlay) {
+            if (scrollTop > 120) bgOverlay.classList.add('scrolled');
+            else bgOverlay.classList.remove('scrolled');
+        }
+        if (dashboardDarkSection) {
+            if (scrollTop > 150) dashboardDarkSection.classList.add('visible');
+            else dashboardDarkSection.classList.remove('visible');
+        }
+    };
+
+    if (mainContent) {
+        mainContent.addEventListener('scroll', updateDashboardScrollState);
+        updateDashboardScrollState();
+    } else {
+        window.addEventListener('scroll', updateDashboardScrollState);
+    }
+
     // -------------------------------------------------------------
     // MODE 1: Dataset Analyzer
     // -------------------------------------------------------------

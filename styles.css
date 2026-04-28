@@ -38,8 +38,12 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(10, 12, 16, 0.7); /* Charcoal overlay to dim the video */
+    background: rgba(10, 12, 16, 0.18);
+    transition: background 0.35s ease;
     z-index: -1;
+}
+.bg-overlay.scrolled {
+    background: rgba(10, 12, 16, 0.78);
 }
 
 * {
@@ -70,9 +74,13 @@ body {
     width: 100%;
 }
 .app-container.hero-landing .content-wrapper {
-    padding: 36px 24px;
+    padding: 0;
     max-width: 1200px;
     margin: 0 auto;
+    min-height: 100vh;
+    display: block;
+    position: relative;
+    overflow: visible;
 }
 
 /* Hide top header on hero landing for a clean full-bleed look */
@@ -81,9 +89,6 @@ body {
 }
 .app-container.hero-landing .main-content {
     background: transparent;
-}
-.app-container.hero-landing .content-wrapper {
-    padding-top: 12px;
 }
 
 /* Sidebar */
@@ -237,6 +242,18 @@ body {
 /* Hero / Video Wallpaper - Removed as we use global bg-video now */
 .hero { display: none; }
 
+.dashboard-dark-bg {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    pointer-events: none;
+}
+.dashboard-dark-bg.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
 /* Modular Intelligence / Modes */
 .modular-section {
     margin-top: 8px;
@@ -248,21 +265,19 @@ body {
     margin-top: 18px;
 }
 .mode-card {
-    background: var(--surface-color);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-color);
+    background: rgba(7, 16, 31, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 24px;
     border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .mode-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--primary-color);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    border-color: rgba(59, 130, 246, 0.3);
 }
 .mode-card i {
     font-size: 1.6rem;
@@ -272,8 +287,15 @@ body {
     margin-top: 6px;
     font-size: 1.05rem;
 }
-.mode-card p { color: var(--text-muted); font-size: 0.95rem; }
-.mode-card .explore { margin-top: auto; color: var(--primary-color); font-weight: 600; }
+.mode-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+.mode-card .explore {
+    margin-top: auto;
+    color: var(--primary-color);
+    font-weight: 600;
+}
 
 /* Ready CTA */
 .ready-cta { text-align: center; padding: 36px; }
@@ -1277,47 +1299,59 @@ input:focus, textarea:focus, select:focus, .btn:focus {
 }
 
 /* Dashboard Hero & Scroll Effects */
+#dashboard {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14vh 0 0 0;
+}
+
 .dashboard-hero-section {
     position: relative;
-    min-height: calc(100vh - 150px);
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 0 20px;
-    margin-bottom: 40px;
+    max-width: 980px;
 }
 
 .badge-pill {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 6px 16px;
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 8px 18px;
+    border-radius: 999px;
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #A5B4FC;
-    margin-bottom: 24px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #FFFFFF;
+    margin-bottom: 22px;
 }
 
 .dashboard-hero-section h1 {
-    font-size: 3.5rem;
+    font-size: clamp(3rem, 5vw, 4.8rem);
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: #FFFFFF;
+    max-width: 760px;
 }
 
 .dashboard-hero-section p {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: #D1D5DB;
-    max-width: 600px;
-    margin: 0 auto 40px auto;
-    line-height: 1.6;
+    max-width: 680px;
+    margin: 0 auto 36px auto;
+    line-height: 1.8;
 }
 
 .hero-buttons {
     display: flex;
+    justify-content: center;
     gap: 16px;
 }
 
